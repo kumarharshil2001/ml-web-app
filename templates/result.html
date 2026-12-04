@@ -1,78 +1,83 @@
 <!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f4f7f8">
+    <title>Your Model Result | Heartwise</title>
+    <link rel="stylesheet" href="{{ url_for('static', path='/style.css') }}">
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="/" aria-label="Heartwise home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M20.8 8.7c0 5.2-8.8 11-8.8 11s-8.8-5.8-8.8-11A4.7 4.7 0 0 1 12 6.2a4.7 4.7 0 0 1 8.8 2.5Z" />
+            <path d="M4.6 12h4l2-3.5 3.1 7 2-3.5h3.7" />
+          </svg>
+        </span>
+        <span>heartwise</span>
+      </a>
+      <span class="header-note">Educational demo</span>
+    </header>
 
-<html lang="en" dir="ltr">
-	<head>
-		<meta charset="utf-8">
-		<meta name="viewport" content="width=device-width, initial-scale=1.0">
-		<title>Heart Disease Predictor</title>
-        <link rel="stylesheet" href="{{ url_for('static', path='/style.css') }}">
+    <main class="page-shell result-shell">
+      <section class="intro result-intro">
+        <p class="eyebrow">YOUR MODEL RESULT</p>
+        <h1>Thanks for sharing<br class="mobile-break"> your details.</h1>
+        <p class="intro-copy">Here is the output from the educational model.</p>
+      </section>
 
-		<script src="https://kit.fontawesome.com/5f3f547070.js" crossorigin="anonymous"></script>
-		<link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
-	</head>
+      <section
+        class="result-card {% if prediction == 1 %}result-flagged{% else %}result-clear{% endif %}"
+        aria-labelledby="result-title"
+        aria-live="polite"
+      >
+        <div class="result-symbol" aria-hidden="true">
+          {% if prediction == 1 %}
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M12 8v5m0 3h.01M10.3 3.9 2.6 17.2A2 2 0 0 0 4.3 20h15.4a2 2 0 0 0 1.7-2.8L13.7 3.9a2 2 0 0 0-3.4 0Z" />
+            </svg>
+          {% else %}
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="m5 12 4.5 4.5L19 7" />
+              <circle cx="12" cy="12" r="9" />
+            </svg>
+          {% endif %}
+        </div>
+        {% if prediction == 1 %}
+          <p class="result-label">MODEL FLAGGED A PATTERN</p>
+          <h1 id="result-title">The model found patterns it associates with heart disease.</h1>
+          <p class="result-description">
+            This is only a prediction from a machine-learning model. It does not
+            mean you have heart disease. Consider discussing your results and
+            any health concerns with a qualified healthcare professional.
+          </p>
+        {% else %}
+          <p class="result-label">NO PATTERN FLAGGED BY THE MODEL</p>
+          <h1 id="result-title">The model did not flag heart disease in these details.</h1>
+          <p class="result-description">
+            This result cannot rule out heart disease or replace a medical
+            assessment. Speak with a qualified healthcare professional if you
+            have symptoms or concerns.
+          </p>
+        {% endif %}
 
-    <body>
-		<button class="dark-mode-toggle" id="darkModeToggle" aria-label="Toggle dark mode">
-			<i class="fas fa-moon" id="darkModeIcon"></i>
-		</button>
+        <div class="result-disclaimer">
+          <span aria-hidden="true">ⓘ</span>
+          <p>This educational tool is not a diagnosis and should not guide medical decisions.</p>
+        </div>
 
-		<div class="container1">
-            <h2 class='container-heading'><span class="heading_font">Heart Disease Predictor</span></h2>
-            <div class='description'>
-    			<p>This educational model output is not a diagnosis. Consult a qualified healthcare professional about health concerns.</p>
-    		</div>
-    	</div>
+        <a class="primary-button result-button" href="/">
+          Make another prediction
+          <span aria-hidden="true">→</span>
+        </a>
+      </section>
 
-		<div class="ml-container">
-			<div class="results">
-				{% if prediction==0 %}
-					<h1>Model output: <span class='safe'>The model returned class 0.</span></h1>
-				{% elif prediction==1 %}
-					<h1>Model output: <span class='danger'>The model returned class 1.</span></h1>
-				{% endif %}
-			</div>
-		</div>
-
-		<div class='footer'>
-			<div class="contact">
-				<a target="_blank" href="https://github.com/VIT-Bhopal-DSN/Heart_Disease_DSN-2"><i
-					class="fab fa-github fa-3x"></i></a>
-			</div>
-		</div>
-
-		<script>
-			// Dark mode functionality
-			const darkModeToggle = document.getElementById('darkModeToggle');
-			const darkModeIcon = document.getElementById('darkModeIcon');
-			const body = document.body;
-			const html = document.documentElement;
-
-			// Check for saved theme preference or default to light mode
-			const currentTheme = localStorage.getItem('theme') || 'light';
-			if (currentTheme === 'dark') {
-				body.classList.add('dark-mode');
-				html.classList.add('dark-mode');
-				darkModeIcon.classList.remove('fa-moon');
-				darkModeIcon.classList.add('fa-sun');
-			}
-
-			// Toggle dark mode
-			darkModeToggle.addEventListener('click', () => {
-				body.classList.toggle('dark-mode');
-				html.classList.toggle('dark-mode');
-				const isDarkMode = body.classList.contains('dark-mode');
-				
-				if (isDarkMode) {
-					darkModeIcon.classList.remove('fa-moon');
-					darkModeIcon.classList.add('fa-sun');
-					localStorage.setItem('theme', 'dark');
-				} else {
-					darkModeIcon.classList.remove('fa-sun');
-					darkModeIcon.classList.add('fa-moon');
-					localStorage.setItem('theme', 'light');
-				}
-			});
-		</script>
-
-	</body>
+      <footer class="page-footer">
+        <span class="footer-icon" aria-hidden="true">♥</span>
+        <p>For learning purposes only. This tool cannot diagnose or rule out a medical condition.</p>
+      </footer>
+    </main>
+  </body>
 </html>

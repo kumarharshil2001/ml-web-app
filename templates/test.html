@@ -1,176 +1,180 @@
+<!DOCTYPE html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta http-equiv="X-UA-Compatible" content="ie=edge">
-  <title>Heart Disease Predictor</title>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f4f7f8">
+    <title>Heart Health Check | Heartwise</title>
+    <link rel="stylesheet" href="{{ url_for('static', path='/style.css') }}">
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="/" aria-label="Heartwise home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M20.8 8.7c0 5.2-8.8 11-8.8 11s-8.8-5.8-8.8-11A4.7 4.7 0 0 1 12 6.2a4.7 4.7 0 0 1 8.8 2.5Z" />
+            <path d="M4.6 12h4l2-3.5 3.1 7 2-3.5h3.7" />
+          </svg>
+        </span>
+        <span>heartwise</span>
+      </a>
+      <span class="header-note">Educational demo</span>
+    </header>
 
-  <link rel="stylesheet" href="{{ url_for('static', path='/style.css') }}">
-  <script src="https://kit.fontawesome.com/5f3f547070.js" crossorigin="anonymous"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
-</head>
-<body>
+    <main class="page-shell">
+      <section class="intro">
+        <p class="eyebrow">HEART HEALTH · LEARNING TOOL</p>
+        <h1>A little insight<br class="mobile-break"> into your heart health.</h1>
+        <p class="intro-copy">
+          Enter the health measurements below to see what this machine-learning
+          model predicts.
+        </p>
+      </section>
 
-      <button class="dark-mode-toggle" id="darkModeToggle" aria-label="Toggle dark mode">
-        <i class="fas fa-moon" id="darkModeIcon"></i>
-      </button>
-
-      <div class="container1">
-        <h2 class='container-heading'><span class="heading_font">Heart Disease Predictor</span></h2>
-        <div class='description'>
-          <p>An educational machine-learning demo. Its output is not a diagnosis or a substitute for medical advice.</p><br>
+      <section class="form-card" aria-labelledby="form-title">
+        <div class="card-heading">
+          <div>
+            <h2 id="form-title">Your health details</h2>
+            <p>Complete each field to get a model result.</p>
+          </div>
+          <span class="required-note"><span aria-hidden="true">*</span> Required</span>
         </div>
-      </div>
-    
 
-      <div class="ml-container">
-        <form action="{{ url_for('predict_form')}}" method="POST"> 
-            {% if error %}
-              <p role="alert">{{ error }}</p>
-            {% endif %}
-          
-            <div class="form-group">
-              <label for="age">Age</label>
-              <input type="text" id="age" name="age" placeholder="Enter your age" required>
+        {% if error %}
+          <p class="form-error" role="alert">{{ error }}</p>
+        {% endif %}
+
+        <form action="{{ url_for('predict_form') }}" method="POST">
+          <fieldset class="form-section">
+            <legend>About you</legend>
+            <div class="field-grid">
+              <div class="form-group">
+                <label for="age">Age <span>*</span></label>
+                <input type="number" id="age" name="age" min="1" max="120" placeholder="e.g. 45" required>
+                <small>Age in years</small>
+              </div>
+              <div class="form-group">
+                <label for="sex">Sex <span>*</span></label>
+                <select id="sex" name="sex" required>
+                  <option value="" selected disabled>Choose an option</option>
+                  <option value="1">Male</option>
+                  <option value="0">Female</option>
+                </select>
+                <small>As encoded in the model's training data</small>
+              </div>
+              <div class="form-group">
+                <label for="cp">Chest pain type <span>*</span></label>
+                <select id="cp" name="cp" required>
+                  <option value="" selected disabled>Choose an option</option>
+                  <option value="0">Typical angina</option>
+                  <option value="1">Atypical angina</option>
+                  <option value="2">Non-anginal pain</option>
+                  <option value="3">Asymptomatic</option>
+                </select>
+              </div>
             </div>
-    
-            <div class="form-group">
-              <label for="sex">Sex</label>
-              <select id="sex" name="sex" required>
-                <option value="" selected disabled>Select</option>
-                <option value="1">Male</option>
-                <option value="0">Female</option>
-              </select>
+          </fieldset>
+
+          <fieldset class="form-section">
+            <legend>Measurements</legend>
+            <div class="field-grid">
+              <div class="form-group">
+                <label for="trestbps">Resting blood pressure <span>*</span></label>
+                <div class="input-with-unit">
+                  <input type="number" id="trestbps" name="trestbps" min="1" placeholder="e.g. 120" required>
+                  <span>mmHg</span>
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="chol">Serum cholesterol <span>*</span></label>
+                <div class="input-with-unit">
+                  <input type="number" id="chol" name="chol" min="1" placeholder="e.g. 200" required>
+                  <span>mg/dL</span>
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="fbs">Fasting blood sugar over 120 mg/dL? <span>*</span></label>
+                <select id="fbs" name="fbs" required>
+                  <option value="" selected disabled>Choose an option</option>
+                  <option value="1">Yes</option>
+                  <option value="0">No</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="thalach">Maximum heart rate <span>*</span></label>
+                <div class="input-with-unit">
+                  <input type="number" id="thalach" name="thalach" min="1" placeholder="e.g. 150" required>
+                  <span>bpm</span>
+                </div>
+              </div>
             </div>
-    
-            <div class="form-group">
-              <label for="cp">Chest Pain Type</label>
-              <select id="cp" name="cp" required>
-                <option value="" selected disabled>Select</option>
-                <option value="0">Typical Angina</option>
-                <option value="1">Atypical Angina</option>
-                <option value="2">Non-anginal Pain</option>
-                <option value="3">Asymtomatic</option>
-              </select>
+          </fieldset>
+
+          <fieldset class="form-section">
+            <legend>Heart test results</legend>
+            <div class="field-grid">
+              <div class="form-group">
+                <label for="restecg">Resting ECG result <span>*</span></label>
+                <select id="restecg" name="restecg" required>
+                  <option value="" selected disabled>Choose an option</option>
+                  <option value="0">Normal</option>
+                  <option value="1">ST-T wave abnormality</option>
+                  <option value="2">Left ventricular hypertrophy</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="exang">Exercise-induced angina <span>*</span></label>
+                <select id="exang" name="exang" required>
+                  <option value="" selected disabled>Choose an option</option>
+                  <option value="1">Yes</option>
+                  <option value="0">No</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="oldpeak">ST depression <span>*</span></label>
+                <input type="number" id="oldpeak" name="oldpeak" min="0" step="any" placeholder="e.g. 1.0" required>
+                <small>Value relative to rest</small>
+              </div>
+              <div class="form-group">
+                <label for="slope">Peak exercise ST slope <span>*</span></label>
+                <select id="slope" name="slope" required>
+                  <option value="" selected disabled>Choose an option</option>
+                  <option value="0">Upsloping</option>
+                  <option value="1">Flat</option>
+                  <option value="2">Downsloping</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="ca">Major vessels <span>*</span></label>
+                <input type="number" id="ca" name="ca" min="0" max="4" placeholder="0–4" required>
+                <small>Number observed by fluoroscopy</small>
+              </div>
+              <div class="form-group">
+                <label for="thal">Thalassemia result <span>*</span></label>
+                <select id="thal" name="thal" required>
+                  <option value="" selected disabled>Choose an option</option>
+                  <option value="0">Normal</option>
+                  <option value="1">Fixed defect</option>
+                  <option value="2">Reversible defect</option>
+                </select>
+              </div>
             </div>
-    
-            <div class="form-group">
-              <label for="trestbps">Resting Blood Pressure</label>
-              <input type="text" id="trestbps" name="trestbps" placeholder="Enter a number in range (94-200) mmHg" required>
-            </div>
-    
-            <div class="form-group">
-              <label for="chol">Serum Cholesterol</label>
-              <input type="text" id="chol" name="chol" placeholder="Enter a number in range (126-564) mg/dl" required>
-            </div>
-    
-            <div class="form-group">
-              <label for="fbs">Fasting Blood Sugar</label>
-              <select id="fbs" name="fbs" required>
-                <option value="" selected disabled>Select</option>
-                <option value="1">Greater than 120 mg/dl</option>
-                <option value="0">Less than 120 mg/dl</option>
-              </select>
-            </div>
-    
-            <div class="form-group">
-              <label for="restecg">Resting ECG Results</label>
-              <select id="restecg" name="restecg" required>
-                <option value="" selected disabled>Select</option>
-                <option value="0">Normal</option>
-                <option value="1">Having ST-T wave abnormality</option>
-                <option value="2">Probable or definite left ventricular hypertrophy</option>
-              </select>
-            </div>
-    
-            <div class="form-group">
-              <label for="thalach">Max Heart Rate</label>
-              <input type="text" id="thalach" name="thalach" placeholder="Enter a number in range (71-202) bpm" required>
-            </div>
-    
-            <div class="form-group">
-              <label for="exang">Exercise-induced Angina</label>
-              <select id="exang" name="exang" required>
-                <option value="" selected disabled>Select</option>
-                <option value="1">Yes</option>
-                <option value="0">No</option>
-              </select>
-            </div>
-    
-            <div class="form-group">
-              <label for="oldpeak">ST Depression</label>
-              <input type="text" id="oldpeak" name="oldpeak" placeholder="Typically in range (0.0 - 6.0)" required>
-            </div>
-    
-            <div class="form-group">
-              <label for="slope">Slope Of Peak Exercise ST Segment</label>
-              <select id="slope" name="slope" required>
-                <option value="" selected disabled>Select</option>
-                <option value="0">Upsloping</option>
-                <option value="1">Flat</option>
-                <option value="2">Downsloping</option>
-              </select>
-            </div>
-    
-            <div class="form-group">
-              <label for="ca">Number of Major vessels</label>
-              <input type="text" id="ca" name="ca" placeholder="Typically in range (0-4)" required>
-            </div>   
-    
-            <div class="form-group">
-              <label for="thal">Thalassemia</label> 
-              <select id="thal" name="thal" required>
-                <option value="" selected disabled>Select</option>
-                <option value="0">Normal</option>
-                <option value="1">Fixed Defect</option> 
-                <option value="2">Reversible Defect</option>  
-              </select>
-            </div>
-    
-          <input type="submit" class="my-cta-button" value="Predict">
+          </fieldset>
+
+          <div class="form-actions">
+            <p>Your information is used only to generate this result.</p>
+            <button type="submit" class="primary-button">
+              Get model result
+              <span aria-hidden="true">→</span>
+            </button>
+          </div>
         </form>
-      </div>
+      </section>
 
-      <div class='footer'>
-        <div class="contact">
-          <a target="_blank" href="https://github.com/VIT-Bhopal-DSN/Heart_Disease_DSN-2"><i
-            class="fab fa-github fa-3x"></i></a>
-        </div>
-      </div>
-
-      <script>
-        // Dark mode functionality
-        const darkModeToggle = document.getElementById('darkModeToggle');
-        const darkModeIcon = document.getElementById('darkModeIcon');
-        const body = document.body;
-        const html = document.documentElement;
-
-        // Check for saved theme preference or default to light mode
-        const currentTheme = localStorage.getItem('theme') || 'light';
-        if (currentTheme === 'dark') {
-          body.classList.add('dark-mode');
-          html.classList.add('dark-mode');
-          darkModeIcon.classList.remove('fa-moon');
-          darkModeIcon.classList.add('fa-sun');
-        }
-
-        // Toggle dark mode
-        darkModeToggle.addEventListener('click', () => {
-          body.classList.toggle('dark-mode');
-          html.classList.toggle('dark-mode');
-          const isDarkMode = body.classList.contains('dark-mode');
-          
-          if (isDarkMode) {
-            darkModeIcon.classList.remove('fa-moon');
-            darkModeIcon.classList.add('fa-sun');
-            localStorage.setItem('theme', 'dark');
-          } else {
-            darkModeIcon.classList.remove('fa-sun');
-            darkModeIcon.classList.add('fa-moon');
-            localStorage.setItem('theme', 'light');
-          }
-        });
-      </script>
-
-</body>
+      <footer class="page-footer">
+        <span class="footer-icon" aria-hidden="true">♥</span>
+        <p>For learning purposes only. This tool cannot diagnose or rule out a medical condition.</p>
+      </footer>
+    </main>
+  </body>
 </html>
