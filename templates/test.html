@@ -1,0 +1,176 @@
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="ie=edge">
+  <title>Heart Disease Predictor</title>
+
+  <link rel="stylesheet" href="{{ url_for('static', path='/style.css') }}">
+  <script src="https://kit.fontawesome.com/5f3f547070.js" crossorigin="anonymous"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+</head>
+<body>
+
+      <button class="dark-mode-toggle" id="darkModeToggle" aria-label="Toggle dark mode">
+        <i class="fas fa-moon" id="darkModeIcon"></i>
+      </button>
+
+      <div class="container1">
+        <h2 class='container-heading'><span class="heading_font">Heart Disease Predictor</span></h2>
+        <div class='description'>
+          <p>An educational machine-learning demo. Its output is not a diagnosis or a substitute for medical advice.</p><br>
+        </div>
+      </div>
+    
+
+      <div class="ml-container">
+        <form action="{{ url_for('predict_form')}}" method="POST"> 
+            {% if error %}
+              <p role="alert">{{ error }}</p>
+            {% endif %}
+          
+            <div class="form-group">
+              <label for="age">Age</label>
+              <input type="text" id="age" name="age" placeholder="Enter your age" required>
+            </div>
+    
+            <div class="form-group">
+              <label for="sex">Sex</label>
+              <select id="sex" name="sex" required>
+                <option value="" selected disabled>Select</option>
+                <option value="1">Male</option>
+                <option value="0">Female</option>
+              </select>
+            </div>
+    
+            <div class="form-group">
+              <label for="cp">Chest Pain Type</label>
+              <select id="cp" name="cp" required>
+                <option value="" selected disabled>Select</option>
+                <option value="0">Typical Angina</option>
+                <option value="1">Atypical Angina</option>
+                <option value="2">Non-anginal Pain</option>
+                <option value="3">Asymtomatic</option>
+              </select>
+            </div>
+    
+            <div class="form-group">
+              <label for="trestbps">Resting Blood Pressure</label>
+              <input type="text" id="trestbps" name="trestbps" placeholder="Enter a number in range (94-200) mmHg" required>
+            </div>
+    
+            <div class="form-group">
+              <label for="chol">Serum Cholesterol</label>
+              <input type="text" id="chol" name="chol" placeholder="Enter a number in range (126-564) mg/dl" required>
+            </div>
+    
+            <div class="form-group">
+              <label for="fbs">Fasting Blood Sugar</label>
+              <select id="fbs" name="fbs" required>
+                <option value="" selected disabled>Select</option>
+                <option value="1">Greater than 120 mg/dl</option>
+                <option value="0">Less than 120 mg/dl</option>
+              </select>
+            </div>
+    
+            <div class="form-group">
+              <label for="restecg">Resting ECG Results</label>
+              <select id="restecg" name="restecg" required>
+                <option value="" selected disabled>Select</option>
+                <option value="0">Normal</option>
+                <option value="1">Having ST-T wave abnormality</option>
+                <option value="2">Probable or definite left ventricular hypertrophy</option>
+              </select>
+            </div>
+    
+            <div class="form-group">
+              <label for="thalach">Max Heart Rate</label>
+              <input type="text" id="thalach" name="thalach" placeholder="Enter a number in range (71-202) bpm" required>
+            </div>
+    
+            <div class="form-group">
+              <label for="exang">Exercise-induced Angina</label>
+              <select id="exang" name="exang" required>
+                <option value="" selected disabled>Select</option>
+                <option value="1">Yes</option>
+                <option value="0">No</option>
+              </select>
+            </div>
+    
+            <div class="form-group">
+              <label for="oldpeak">ST Depression</label>
+              <input type="text" id="oldpeak" name="oldpeak" placeholder="Typically in range (0.0 - 6.0)" required>
+            </div>
+    
+            <div class="form-group">
+              <label for="slope">Slope Of Peak Exercise ST Segment</label>
+              <select id="slope" name="slope" required>
+                <option value="" selected disabled>Select</option>
+                <option value="0">Upsloping</option>
+                <option value="1">Flat</option>
+                <option value="2">Downsloping</option>
+              </select>
+            </div>
+    
+            <div class="form-group">
+              <label for="ca">Number of Major vessels</label>
+              <input type="text" id="ca" name="ca" placeholder="Typically in range (0-4)" required>
+            </div>   
+    
+            <div class="form-group">
+              <label for="thal">Thalassemia</label> 
+              <select id="thal" name="thal" required>
+                <option value="" selected disabled>Select</option>
+                <option value="0">Normal</option>
+                <option value="1">Fixed Defect</option> 
+                <option value="2">Reversible Defect</option>  
+              </select>
+            </div>
+    
+          <input type="submit" class="my-cta-button" value="Predict">
+        </form>
+      </div>
+
+      <div class='footer'>
+        <div class="contact">
+          <a target="_blank" href="https://github.com/VIT-Bhopal-DSN/Heart_Disease_DSN-2"><i
+            class="fab fa-github fa-3x"></i></a>
+        </div>
+      </div>
+
+      <script>
+        // Dark mode functionality
+        const darkModeToggle = document.getElementById('darkModeToggle');
+        const darkModeIcon = document.getElementById('darkModeIcon');
+        const body = document.body;
+        const html = document.documentElement;
+
+        // Check for saved theme preference or default to light mode
+        const currentTheme = localStorage.getItem('theme') || 'light';
+        if (currentTheme === 'dark') {
+          body.classList.add('dark-mode');
+          html.classList.add('dark-mode');
+          darkModeIcon.classList.remove('fa-moon');
+          darkModeIcon.classList.add('fa-sun');
+        }
+
+        // Toggle dark mode
+        darkModeToggle.addEventListener('click', () => {
+          body.classList.toggle('dark-mode');
+          html.classList.toggle('dark-mode');
+          const isDarkMode = body.classList.contains('dark-mode');
+          
+          if (isDarkMode) {
+            darkModeIcon.classList.remove('fa-moon');
+            darkModeIcon.classList.add('fa-sun');
+            localStorage.setItem('theme', 'dark');
+          } else {
+            darkModeIcon.classList.remove('fa-sun');
+            darkModeIcon.classList.add('fa-moon');
+            localStorage.setItem('theme', 'light');
+          }
+        });
+      </script>
+
+</body>
+</html>
